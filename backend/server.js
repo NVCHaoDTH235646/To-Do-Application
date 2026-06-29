@@ -1,22 +1,14 @@
+//Import
 import express from "express";
-const app = express();
+import tasksRoute from "./src/routes/tasksRoute.js";
 
+//Initialize server
+const app = express();
 const PORT = 3000;
+
+//Middleware
+app.use("api/tasks", tasksRoute);
+//Run server
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-});
-app.get("/api/tasks", (req, res) => {
-  res.status(200).send("You have a task!!");
-});
-
-app.post("/api/tasks", (req, res) => {
-  res.status(200).json({
-    message: "New Task Created!",
-  });
-});
-
-app.put("/api/tasks", (req, res) => {
-  res.status(200).json({
-    message: "Task Updated!",
-  });
 });
